@@ -194,7 +194,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     for (const r of routes) {
       if (r.redirectTo) continue;
       for (const lang of ['en', 'ar']) {
-        const routePath = lang === 'ar' ? r.localRoute.replace(/^\/en\//, '/ar/') : r.localRoute;
+        const routePath =
+          lang === 'ar'
+            ? r.localRoute.replace(/^\/en\//, '/ar/')
+            : r.localRoute === '/en/'
+              ? '/'
+              : r.localRoute.replace(/^\/en\//, '/');
         const htmlPath = `dist${routePath}index.html`;
         const html = await fs.readFile(htmlPath, 'utf8');
         const $ = load(html);
