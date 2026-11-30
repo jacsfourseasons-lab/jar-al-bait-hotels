@@ -220,4 +220,33 @@ await fs.writeFile(
   'dist/index.html',
   '<!doctype html><html><head><meta http-equiv="refresh" content="0;url=/en/"></head><body><a href="/en/">Jar Al Bait Hotel Management &amp; Operations Group</a></body></html>'
 );
+
+// Generate SEO XML sitemaps and robots.txt for Google Search Console
+const sitemapEnRoutes = Object.keys(CORE_META).filter((rt) => rt !== '/en/search/');
+function buildSitemapXml(origin, onlyEn = false) {
+  const entries = [];
+  for (const enRt of sitemapEnRoutes) {
+    const arRt = toArRoute(enRt);
+    const priority = enRt === '/en/' ? '1.0' : enRt.startsWith('/en/media-center/') && enRt !== '/en/media-center/' ? '0.8' : '0.9';
+    entries.push(
+      `  <url>\n    <loc>${origin}${enRt}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${origin}${enRt}"/>\n    <xhtml:link rel="alternate" hreflang="ar" href="${origin}${arRt}"/>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+    );
+    if (!onlyEn) {
+      entries.push(
+        `  <url>\n    <loc>${origin}${arRt}</loc>\n    <xhtml:link rel="alternate" hreflang="en" href="${origin}${enRt}"/>\n    <xhtml:link rel="alternate" hreflang="ar" href="${origin}${arRt}"/>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+      );
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
+}
+
+await fs.writeFile('dist/sitemap.xml', buildSitemapXml('https://jaralbait.com', false));
+await fs.writeFile('dist/en/sitemap.xml', buildSitemapXml('https://jaralbait.com', true));
+await fs.writeFile('dist/sitemap-www.xml', buildSitemapXml('https://www.jaralbait.com', false));
+await fs.writeFile('dist/en/sitemap-www.xml', buildSitemapXml('https://www.jaralbait.com', true));
+await fs.writeFile(
+  'dist/robots.txt',
+  `User-agent: *\nAllow: /\n\nSitemap: https://jaralbait.com/sitemap.xml\nSitemap: https://www.jaralbait.com/sitemap-www.xml\n`
+);
+
 console.log(`Built ${routes.length} EN routes and ${routes.length} AR routes in dist/`);
