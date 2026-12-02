@@ -234,8 +234,7 @@ html[dir=rtl] .header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .
 .rsg-tiles-section--hover-sectors .rsg-card__wrapper.mod--tiles-card:hover .rsg-card__description{max-height:260px!important;opacity:1!important;margin-top:12px!important;pointer-events:auto}
 .rsg-tiles-section--hover-sectors .rsg-card__wrapper.mod--tiles-card:hover .rsg-card__button:has(.cmp-button){max-height:80px!important;opacity:1!important;margin-top:16px!important;pointer-events:auto}
 }
-/* Arabic & RTL comprehensive typography, layout, map, and marquee rules */
-html[lang=ar],html[lang=ar] body,html[lang=ar] .local-dialog,html[lang=ar] .local-page-search-results h2,html[lang=ar] .demo-form-notice,html[lang=ar] .external-story h1,html[lang=ar] .rsg-hero-section-item__pretitle p,html[lang=ar] .rsg-tile-location-label,html[lang=ar] .rsg-partner-card__title,html[lang=ar] .rsg-partner-card__role,html[lang=ar] .rsg-office-item__city,html[lang=ar] .rsg-office-item__location,html[lang=ar] .rsg-timeline-section__wrapper.mod--v2.mod--image-mode .rsg-timeline-section__heading .rsg-heading__wrapper .rsg-heading__pretitle .cmp-text,html[lang=ar] .local-map-marker,html[lang=ar] .local-map-pin__city,html[lang=ar] .local-map-pin__title,html[lang=ar] .rsg-company-sector-badge,html[lang=ar] .cmp-title__text,html[lang=ar] .cmp-text,html[lang=ar] .cmp-button__text,html[lang=ar] .rsg-link__label{font-family:'Noto Kufi Arabic',sans-serif!important}
+/* Arabic & RTL layout, map, and marquee rules (typography defined at end of file) */
 html[lang=ar] .local-map-pin__letter{font-family:'Questa Grande',Georgia,serif!important}
 html[dir=rtl] *,html[dir=rtl] .rsg-hero-section-item__pretitle p,html[dir=rtl] .rsg-tile-location-label,html[dir=rtl] .rsg-company-sector-badge,html[dir=rtl] .rsg-timeline-section__wrapper.mod--v2.mod--image-mode .rsg-timeline-section__heading .rsg-heading__wrapper .rsg-heading__pretitle .cmp-text,html[dir=rtl] .local-map-pin__city{letter-spacing:0!important}
 html[dir=rtl] .skip-link{left:auto;right:20px}
@@ -326,7 +325,205 @@ html[dir=rtl] .footer__top-section__links-list .cmp-list__item-title{text-align:
 .jab-blog-inline-cta__actions{flex-direction:column;align-items:stretch}
 .jab-blog-inline-cta__btn-primary.cmp-button,.jab-blog-inline-cta__btn-secondary.cmp-button{width:100%;box-sizing:border-box}
 }
-html[lang=ar] .jab-blog-hub__intro,html[lang=ar] .jab-blog-card__category,html[lang=ar] .jab-blog-card__readtime,html[lang=ar] .jab-blog-card__meta,html[lang=ar] .jab-blog-card__title,html[lang=ar] .jab-blog-card__excerpt,html[lang=ar] .jab-blog-card__tag,html[lang=ar] .jab-blog-card__cta,html[lang=ar] .jab-blog-explore-card__label,html[lang=ar] .jab-blog-explore-card__title,html[lang=ar] .jab-blog-explore-card__desc,html[lang=ar] .jab-blog-figure__caption,html[lang=ar] .jab-blog-highlights li,html[lang=ar] .jab-blog-quote-author,html[lang=ar] .jab-blog-inline-cta__badge p,html[lang=ar] .jab-blog-inline-cta__title,html[lang=ar] .jab-blog-inline-cta__text,html[lang=ar] .jab-blog-sidebar-nav__list a{font-family:'Noto Kufi Arabic',sans-serif!important}
 html[dir=rtl] .jab-blog-card__cta-arrow{transform:scaleX(-1);display:inline-block}
 html[dir=rtl] .jab-blog-highlights{padding-left:0;padding-right:22px}
 html[dir=rtl] .jab-blog-sidebar-nav__list a:hover{transform:translateX(-4px)}
+
+/* ==========================================================================
+   ARABIC-ONLY CUSTOM TYPOGRAPHY (html[dir="rtl"])
+   - Titles: 29LT Bukra Regular (tuned SemiBold via 0.03em stroke)
+   - Rest of Website Text: 29LT Zarid Serif Regular (crisp editorial body)
+   - English (html[dir="ltr"]) is completely untouched.
+   ========================================================================== */
+@font-face {
+  font-family: "CustomArabicTitle";
+  src: url("/fonts/29lt-bukra-regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CustomArabicBody";
+  src: url("/fonts/29lt-zarid-serif-regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html[dir="rtl"] {
+  --font-display: "CustomArabicTitle", "Noto Sans Arabic", sans-serif;
+  --font-serif: "CustomArabicTitle", "Noto Sans Arabic", sans-serif;
+  --font-sans: "CustomArabicBody", "Noto Sans Arabic", serif;
+  --cmp-button__font__rtl: "CustomArabicBody", "Noto Sans Arabic", serif;
+  font-family: "CustomArabicBody", "Noto Sans Arabic", serif !important;
+}
+
+/* REST OF WEBSITE TEXT — 29LT Zarid Serif Regular (crisp, legible, clearly lighter than titles) */
+html[dir="rtl"] body,
+html[dir="rtl"] p,
+html[dir="rtl"] a,
+html[dir="rtl"] li,
+html[dir="rtl"] td,
+html[dir="rtl"] th,
+html[dir="rtl"] label,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] .cmp-text,
+html[dir="rtl"] .cmp-button__text,
+html[dir="rtl"] .rsg-link__label,
+html[dir="rtl"] .mega-menu__list-item__title,
+html[dir="rtl"] .mega-menu__sub-list__title,
+html[dir="rtl"] .mega-menu__sub-sub__list-title,
+html[dir="rtl"] .cmp-languagenavigation__items-active,
+html[dir="rtl"] .cmp-languagenavigation__group-title,
+html[dir="rtl"] .cmp-languagenavigation__group::before,
+html[dir="rtl"] .cmp-languagenavigation__item-link,
+html[dir="rtl"] .rsg-hero-section-item__pretitle,
+html[dir="rtl"] .rsg-hero-section-item__pretitle p,
+html[dir="rtl"] .rsg-heading__pretitle,
+html[dir="rtl"] .rsg-heading__pretitle p,
+html[dir="rtl"] .rsg-heading__pretitle .cmp-text,
+html[dir="rtl"] .rsg-heading__pretitle .cmp-title__text,
+html[dir="rtl"] .rsg-timeline-section__wrapper.mod--v2 .rsg-heading__pretitle .cmp-text,
+html[dir="rtl"] .rsg-timeline-section__wrapper.mod--v2.mod--image-mode .rsg-timeline-section__heading .rsg-heading__wrapper .rsg-heading__pretitle .cmp-text,
+html[dir="rtl"] .rsg-tile-location-label,
+html[dir="rtl"] .rsg-company-sector-badge,
+html[dir="rtl"] .local-map-marker,
+html[dir="rtl"] .local-map-pin__city,
+html[dir="rtl"] .map-box__carousel-item__label,
+html[dir="rtl"] .map-box__carousel-item__description,
+html[dir="rtl"] .map-box__carousel-item__cta-button,
+html[dir="rtl"] .rsg-partner-card__role,
+html[dir="rtl"] .rsg-office-item__location,
+html[dir="rtl"] .rsg-media-center-links__container__title,
+html[dir="rtl"] .rsg-switcher-carousel__tabs-item,
+html[dir="rtl"] .rsg-switcher.rsg-switcher--underlined .cmp-tabs__tab,
+html[dir="rtl"] .secondary-nav-tabs .cmp-tabs__tab,
+html[dir="rtl"] .secondary-nav-tabs .cmp-tabs__tab--active,
+html[dir="rtl"] .rsg-tabs__tab,
+html[dir="rtl"] .rsg-accordion .cmp-accordion__title,
+html[dir="rtl"] .local-dialog,
+html[dir="rtl"] .demo-form-notice,
+html[dir="rtl"] .jab-blog-hub__intro,
+html[dir="rtl"] .jab-blog-card__category,
+html[dir="rtl"] .jab-blog-card__readtime,
+html[dir="rtl"] .jab-blog-card__meta,
+html[dir="rtl"] .jab-blog-card__excerpt,
+html[dir="rtl"] .jab-blog-card__tag,
+html[dir="rtl"] .jab-blog-card__cta,
+html[dir="rtl"] .jab-blog-explore-card__label,
+html[dir="rtl"] .jab-blog-explore-card__desc,
+html[dir="rtl"] .jab-blog-figure__caption,
+html[dir="rtl"] .jab-blog-highlights li,
+html[dir="rtl"] .jab-blog-quote-author,
+html[dir="rtl"] .jab-blog-inline-cta__badge p,
+html[dir="rtl"] .jab-blog-inline-cta__text,
+html[dir="rtl"] .jab-blog-sidebar-nav__list a {
+  font-family: "CustomArabicBody", "Noto Sans Arabic", serif !important;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.14px currentColor;
+  paint-order: stroke fill;
+}
+
+html[dir="rtl"] body {
+  line-height: 1.65;
+}
+
+/* HERO TEXT POLISH (Arabic Only) */
+html[dir="rtl"] .rsg-hero-section-item__title h1,
+html[dir="rtl"] .rsg-hero-section-item__title h2,
+html[dir="rtl"] .rsg-hero-section-item__title .cmp-title__text {
+  font-size: clamp(30px, 3.5vw, 48px);
+  line-height: 1.2;
+}
+
+html[dir="rtl"] .rsg-hero-section-item__text,
+html[dir="rtl"] .rsg-hero-section-item__text p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+  -webkit-text-stroke: 0.14px currentColor;
+  paint-order: stroke fill;
+}
+
+html[dir="rtl"] .rsg-hero-section-item__pretitle,
+html[dir="rtl"] .rsg-hero-section-item__pretitle p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+  -webkit-text-stroke: 0.14px currentColor;
+  paint-order: stroke fill;
+}
+
+/* TITLES ONLY — 29LT Bukra Regular tuned to crisp SemiBold (clearly bold without being heavy/chunky) */
+html[dir="rtl"] h1:not(.cmp-text__paragraph),
+html[dir="rtl"] h2:not(.cmp-text__paragraph),
+html[dir="rtl"] h3:not(.cmp-text__paragraph),
+html[dir="rtl"] h4:not(.cmp-text__paragraph),
+html[dir="rtl"] h5:not(.cmp-text__paragraph),
+html[dir="rtl"] h6:not(.cmp-text__paragraph),
+html[dir="rtl"] h1 a,
+html[dir="rtl"] h2 a,
+html[dir="rtl"] h3 a,
+html[dir="rtl"] h4 a,
+html[dir="rtl"] h5 a,
+html[dir="rtl"] h6 a,
+html[dir="rtl"] .cmp-title__text,
+html[dir="rtl"] .cmp-title__link,
+html[dir="rtl"] .rsg-hero-section-item__title,
+html[dir="rtl"] .rsg-hero-section-item__title .cmp-title__text,
+html[dir="rtl"] .rsg-heading__title .cmp-title__text,
+html[dir="rtl"] .rsg-text-and-media__heading,
+html[dir="rtl"] .rsg-text-and-media__heading .cmp-text,
+html[dir="rtl"] .rsg-text-and-media__heading .cmp-text p,
+html[dir="rtl"] .text.cmp-text--mod--questa-grande .cmp-text,
+html[dir="rtl"] .text.cmp-text--mod--questa-grande .cmp-text p,
+html[dir="rtl"] .contact-us__title .cmp-text,
+html[dir="rtl"] .contact-us__title .cmp-text p,
+html[dir="rtl"] .rsg-card__title .cmp-title__text,
+html[dir="rtl"] .rsg-stats-section-item__number .cmp-title__text,
+html[dir="rtl"] .rsg-stats-section-item__value .cmp-title__text,
+html[dir="rtl"] .map-box__carousel-item__heading,
+html[dir="rtl"] .rsg-map__carousel-item__heading,
+html[dir="rtl"] .local-map-pin__title,
+html[dir="rtl"] .rsg-partner-card__title,
+html[dir="rtl"] .rsg-office-item__city,
+html[dir="rtl"] .jab-blog-card__title,
+html[dir="rtl"] .jab-blog-card__title a,
+html[dir="rtl"] .jab-blog-explore-card__title,
+html[dir="rtl"] .jab-blog-inline-cta__title,
+html[dir="rtl"] .rsg-newsletter__title .cmp-title__text,
+html[dir="rtl"] .rsg-newsletter__success-title .cmp-text,
+html[dir="rtl"] .rsg-newsletter__error-title .cmp-text,
+html[dir="rtl"] .local-page-search-results h2,
+html[dir="rtl"] .external-story h1,
+html[dir="rtl"] .rsg-search-result__title,
+html[dir="rtl"] .footer .cmp-accordion__header,
+html[dir="rtl"] .footer .cmp-accordion__button,
+html[dir="rtl"] .footer .cmp-accordion__title {
+  font-family: "CustomArabicTitle", "Noto Sans Arabic", sans-serif !important;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.03em currentColor;
+  paint-order: stroke fill;
+  letter-spacing: 0;
+}
+
+/* Keep form checkbox labels wrapped in h1/h4.cmp-text__paragraph and pretitle/eyebrow overrides in body font */
+html[dir="rtl"] .contact-us-form__checkbox-label-text h1.cmp-text__paragraph,
+html[dir="rtl"] .contact-us-form__checkbox-label-text h4.cmp-text__paragraph,
+html[dir="rtl"] .rsg-heading__pretitle .cmp-title__text {
+  font-family: "CustomArabicBody", "Noto Sans Arabic", serif !important;
+  font-synthesis: none;
+  -webkit-text-stroke: 0.14px currentColor;
+  paint-order: stroke fill;
+}
+
+/* Preserve decorative Latin letter emblem inside map pin */
+html[dir="rtl"] .local-map-pin__letter {
+  font-family: "Questa Grande", Georgia, serif !important;
+  -webkit-text-stroke: 0;
+}
