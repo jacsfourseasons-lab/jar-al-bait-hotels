@@ -1,0 +1,56 @@
+name: Daily Bilingual Blog Auto-Publish (09:00 AM KSA)
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC = 09:00 AM KSA (Asia/Riyadh, UTC+3)
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-scheduled-blog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify all 20 bilingual blogs (zero-error gate)
+        run: node scripts/verify-blogs.mjs
+
+      - name: Rebuild static site & sitemap for today (Asia/Riyadh)
+        run: node scripts/build.mjs
+
+      - name: Verify meta SEO across all pages
+        run: node scripts/update-meta-seo.mjs --verify
+
+      - name: Commit and push newly unlocked daily blog (triggers AWS Amplify)
+        run: |
+          RIYADH_DATE=$(TZ="Asia/Riyadh" date +%Y-%m-%d)
+          echo "Riyadh publish check date: $RIYADH_DATE"
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "Jar Al Bait Blog Bot"
+            git config user.email "info@jaralbait.com"
+            git add -A
+            git commit -m "Auto-publish scheduled bilingual blog ($RIYADH_DATE KSA)"
+            git push origin main
+            echo "Pushed newly published blog for $RIYADH_DATE -> AWS Amplify deploy triggered."
+          else
+            echo "No new scheduled blog changes to publish for $RIYADH_DATE."
+          fi
+
+      - name: Optional Amplify Deploy Webhook (if configured in repo secrets)
+        if: ${{ secrets.AMPLIFY_DEPLOY_WEBHOOK != '' }}
+        run: curl -sS -X POST -d {} -H "Content-Type: application/json" "${{ secrets.AMPLIFY_DEPLOY_WEBHOOK }}"
