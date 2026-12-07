@@ -32,15 +32,19 @@ const INDEXABLE_EN_ROUTES = new Set([
   '/en/subsidiaries/',
   '/en/portfolio/',
   '/en/investment/',
-  '/en/media-center/',
-  '/en/contact-us/',
-  '/en/media-center/smart-hospitality-technology-central-reservations-saudi-hotels/',
-  '/en/media-center/makkah-hotel-accommodation-al-aziziyah-jar-al-bait/',
-  '/en/media-center/al-qunfudhah-red-sea-hotels-oz-park-al-jawhara/',
-  '/en/media-center/hotel-management-operations-saudi-vision-2030/',
-  '/en/media-center/umrah-hajj-group-accommodation-solutions-saudi-arabia/',
-  '/en/media-center/hospitality-investment-strategic-hotel-partnerships-saudi-arabia/'
+  '/en/contact-us/'
 ]);
+
+// Consolidate legacy /media-center/ blog routes cleanly into the single /blog/ hub & upgraded articles
+const LEGACY_MEDIA_CENTER_REDIRECTS = {
+  '/en/media-center/': '/blog/',
+  '/en/media-center/makkah-hotel-accommodation-al-aziziyah-jar-al-bait/': '/blog/jar-al-bait-hotel-al-aziziyah-makkah-complete-guide/',
+  '/en/media-center/al-qunfudhah-red-sea-hotels-oz-park-al-jawhara/': '/blog/oz-park-hotel-al-qunfudhah-red-sea-waterfront-guide/',
+  '/en/media-center/hotel-management-operations-saudi-vision-2030/': '/blog/iso-9001-2015-hotel-management-standards-saudi-arabia/',
+  '/en/media-center/umrah-hajj-group-accommodation-solutions-saudi-arabia/': '/blog/umrah-accommodation-guide-al-aziziyah-makkah/',
+  '/en/media-center/hospitality-investment-strategic-hotel-partnerships-saudi-arabia/': '/blog/five-flexible-hotel-operating-leasing-models-saudi-arabia/',
+  '/en/media-center/smart-hospitality-technology-central-reservations-saudi-hotels/': '/blog/central-reservations-smart-hotel-booking-technology-ksa/'
+};
 
 const CORE_ROUTE_IMAGES = {
   '/': ['/assets/jar-al-bait-hero-poster-v2.jpg', '/assets/jab-hotel-jar-al-bait.webp', '/assets/jab-hotel-oz-park.webp', '/assets/jab-hotel-al-jawhara.webp'],
@@ -272,6 +276,24 @@ for (const r of routes.filter((r) => !r.redirectTo)) {
   const enRoute = r.localRoute;
   const cleanEnRoute = toCleanEnRoute(enRoute);
   const arRoute = toArRoute(enRoute);
+
+  // Redirect legacy /media-center/ hub and 6 old articles directly to the unified /blog/ hub & matching guides
+  if (LEGACY_MEDIA_CENTER_REDIRECTS[enRoute]) {
+    const targetEn = LEGACY_MEDIA_CENTER_REDIRECTS[enRoute];
+    const targetAr = '/ar' + targetEn;
+    const redirEn = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE_ORIGIN}${targetEn}"><meta http-equiv="refresh" content="0;url=${targetEn}"><title>${escape(r.title)}</title><script>location.replace(${JSON.stringify(targetEn)}+location.search+location.hash);</script></head><body><a href="${targetEn}">Continue to Jar Al Bait Blog</a></body></html>`;
+    const redirAr = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE_ORIGIN}${targetAr}"><meta http-equiv="refresh" content="0;url=${targetAr}"><title>مدونة مجموعة فنادق جار البيت</title><script>location.replace(${JSON.stringify(targetAr)}+location.search+location.hash);</script></head><body><a href="${targetAr}">الانتقال إلى المدونة</a></body></html>`;
+
+    for (const outP of [path.join('dist', cleanEnRoute, 'index.html'), path.join('dist', enRoute, 'index.html')]) {
+      await fs.mkdir(path.dirname(outP), { recursive: true });
+      await fs.writeFile(outP, redirEn);
+    }
+    const outArP = path.join('dist', arRoute, 'index.html');
+    await fs.mkdir(path.dirname(outArP), { recursive: true });
+    await fs.writeFile(outArP, redirAr);
+    continue;
+  }
+
   const isIndexable = INDEXABLE_EN_ROUTES.has(enRoute);
   const robotsMeta = isIndexable ? 'index, follow' : 'noindex, nofollow';
   const enAbsUrl = `${SITE_ORIGIN}${cleanEnRoute}`;

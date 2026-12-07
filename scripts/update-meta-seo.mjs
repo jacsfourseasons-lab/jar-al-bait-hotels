@@ -191,8 +191,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (process.argv.includes('--verify')) {
     let errors = 0;
     let checked = 0;
+    const LEGACY_REDIRECTED = new Set([
+      '/en/media-center/',
+      '/en/media-center/makkah-hotel-accommodation-al-aziziyah-jar-al-bait/',
+      '/en/media-center/al-qunfudhah-red-sea-hotels-oz-park-al-jawhara/',
+      '/en/media-center/hotel-management-operations-saudi-vision-2030/',
+      '/en/media-center/umrah-hajj-group-accommodation-solutions-saudi-arabia/',
+      '/en/media-center/hospitality-investment-strategic-hotel-partnerships-saudi-arabia/',
+      '/en/media-center/smart-hospitality-technology-central-reservations-saudi-hotels/'
+    ]);
     for (const r of routes) {
-      if (r.redirectTo) continue;
+      if (r.redirectTo || LEGACY_REDIRECTED.has(r.localRoute)) continue;
       for (const lang of ['en', 'ar']) {
         const routePath =
           lang === 'ar'
@@ -245,8 +254,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     }
     if (errors > 0) process.exit(1);
   } else {
+    const LEGACY_REDIRECTED = new Set([
+      '/en/media-center/',
+      '/en/media-center/makkah-hotel-accommodation-al-aziziyah-jar-al-bait/',
+      '/en/media-center/al-qunfudhah-red-sea-hotels-oz-park-al-jawhara/',
+      '/en/media-center/hotel-management-operations-saudi-vision-2030/',
+      '/en/media-center/umrah-hajj-group-accommodation-solutions-saudi-arabia/',
+      '/en/media-center/hospitality-investment-strategic-hotel-partnerships-saudi-arabia/',
+      '/en/media-center/smart-hospitality-technology-central-reservations-saudi-hotels/'
+    ]);
     for (const r of routes) {
-      if (r.redirectTo) continue;
+      if (r.redirectTo || LEGACY_REDIRECTED.has(r.localRoute)) continue;
       if (CORE_META[r.localRoute]) {
         r.title = CORE_META[r.localRoute].titleEn;
         r.description = CORE_META[r.localRoute].descEn;

@@ -730,34 +730,7 @@ export const HOMEPAGE_FAQS = {
 
 export function renderHomepageJournalAndFaq(publishedPosts, lang) {
   const isAr = lang === 'ar';
-  const prefix = isAr ? '/ar' : '';
   const faqs = HOMEPAGE_FAQS[lang];
-  const latest = [...publishedPosts].sort((a, b) => b.publishDate.localeCompare(a.publishDate) || a.day - b.day).slice(0, 3);
-
-  const journalCards = latest
-    .map((p) => {
-      const wc = computePostWordCount(p, lang);
-      const readMin = Math.max(7, Math.ceil(wc / (isAr ? 190 : 210)));
-      const dateStr = formatDate(p.publishDate, lang);
-      return `
-      <article class="jab-home-journal__card">
-        <a href="${prefix}/blog/${p.slug}/" class="jab-home-journal__media">
-          <img src="${escapeHtml(p.coverImage)}" alt="${escapeHtml(p.title[lang])}" loading="lazy" decoding="async">
-          <span class="jab-home-journal__cat">${escapeHtml(p.category[lang])}</span>
-        </a>
-        <div class="jab-home-journal__body">
-          <div class="jab-home-journal__meta">
-            <time datetime="${escapeHtml(p.publishDate)}">${escapeHtml(dateStr)}</time>
-            <span>•</span>
-            <span>${isAr ? `${readMin} دقيقة قراءة` : `${readMin} min read`}</span>
-          </div>
-          <h3 class="jab-home-journal__title"><a href="${prefix}/blog/${p.slug}/">${escapeHtml(p.title[lang])}</a></h3>
-          <p class="jab-home-journal__excerpt">${escapeHtml(p[lang].excerpt)}</p>
-          <a href="${prefix}/blog/${p.slug}/" class="jab-home-journal__link">${isAr ? 'اقرأ الدليل الكامل ←' : 'Read Full Guide →'}</a>
-        </div>
-      </article>`;
-    })
-    .join('\n');
 
   const faqItems = faqs
     .map(
@@ -767,19 +740,6 @@ export function renderHomepageJournalAndFaq(publishedPosts, lang) {
     .join('\n');
 
   return `
-<section class="jab-home-journal" aria-labelledby="jab-home-journal-heading">
-  <div class="jab-home-journal__inner">
-    <div class="jab-home-journal__header">
-      <p class="jab-home-journal__eyebrow">${isAr ? 'المدونة الفندقية وأدلة السفر' : 'HOSPITALITY JOURNAL & LOCAL GUIDES'}</p>
-      <h2 id="jab-home-journal-heading">${isAr ? 'أدلة متعمقة للإقامة في مكة والقنفذة' : 'In-Depth Guides for Makkah & Al Qunfudhah Stays'}</h2>
-      <p class="jab-home-journal__intro">${isAr ? 'اكتشف أحدث الأدلة المحلية حول فندق جار البيت بالعزيزية، وخدمات العمرة والحج، وفنادق الواجهة البحرية بالقنفذة، ونماذج الاستثمار الفندقي.' : 'Explore practical local guides covering Jar Al Bait Hotel in Al Aziziyah, Umrah and Hajj planning, Al Qunfudhah Red Sea stays, and Saudi hotel operations.'}</p>
-    </div>
-    <div class="jab-home-journal__grid">${journalCards}</div>
-    <div class="jab-home-journal__actions">
-      <a href="${prefix}/blog/" class="cmp-button jab-blog-inline-cta__btn-primary"><span class="cmp-button__text">${isAr ? 'تصفح جميع المقالات والأدلة' : 'Explore All Journal Guides'}</span></a>
-    </div>
-  </div>
-</section>
 <section class="jab-home-faq" id="faq" aria-labelledby="jab-home-faq-heading">
   <div class="jab-home-faq__inner">
     <div class="jab-home-faq__header">
