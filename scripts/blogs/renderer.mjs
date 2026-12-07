@@ -502,17 +502,48 @@ export function renderBlogHubBody(publishedPosts, totalScheduled, lang) {
         ]
       };
 
-  const sorted = [...publishedPosts].sort((a, b) => b.day - a.day);
+  const filterGroups = isAr
+    ? [
+        { key: 'all', label: `جميع الأدلة (${publishedPosts.length})` },
+        { key: 'makkah', label: 'فنادق مكة والعزيزية' },
+        { key: 'pilgrims', label: 'العمرة والحج والخدمات' },
+        { key: 'qunfudhah', label: 'القنفذة والبحر الأحمر' },
+        { key: 'operations', label: 'إدارة الفنادق والاستثمار' }
+      ]
+    : [
+        { key: 'all', label: `All Guides (${publishedPosts.length})` },
+        { key: 'makkah', label: 'Makkah & Al Aziziyah' },
+        { key: 'pilgrims', label: 'Umrah, Hajj & Services' },
+        { key: 'qunfudhah', label: 'Al Qunfudhah & Red Sea' },
+        { key: 'operations', label: 'Hotel Management & Investment' }
+      ];
+
+  const getGroupKey = (day) => {
+    if ([1, 2, 3, 6, 15].includes(day)) return 'makkah';
+    if ([4, 5, 7, 8, 9, 10].includes(day)) return 'pilgrims';
+    if ([11, 12, 13, 14].includes(day)) return 'qunfudhah';
+    return 'operations';
+  };
+
+  const sorted = [...publishedPosts].sort((a, b) => b.publishDate.localeCompare(a.publishDate) || a.day - b.day);
+  const filtersHtml = `<div class="jab-blog-filters" role="tablist" aria-label="${isAr ? 'تصفية المقالات حسب التصنيف' : 'Filter guides by topic'}">${filterGroups
+    .map(
+      (g, i) =>
+        `<button type="button" class="jab-blog-filter-btn${i === 0 ? ' is-active' : ''}" data-blog-filter="${g.key}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}">${escapeHtml(g.label)}</button>`
+    )
+    .join('')}</div>`;
+
   const cardsHtml = sorted
     .map((p, idx) => {
       const wc = computePostWordCount(p, lang);
       const readMin = Math.max(7, Math.ceil(wc / (isAr ? 190 : 210)));
       const dateStr = formatDate(p.publishDate, lang);
+      const grp = getGroupKey(p.day);
       return `
-      <article class="jab-blog-card" data-blog-index="${idx}">
+      <article class="jab-blog-card" data-blog-index="${idx}" data-blog-group="${grp}">
         <div class="jab-blog-card__inner">
           <a href="${prefix}/blog/${p.slug}/" class="jab-blog-card__media">
-            <img src="${escapeHtml(p.coverImage)}" alt="${escapeHtml(p.title[lang])}" loading="${idx === 0 ? 'eager' : 'lazy'}" decoding="async" class="jab-blog-card__img">
+            <img src="${escapeHtml(p.coverImage)}" alt="${escapeHtml(p.title[lang])}" loading="${idx < 2 ? 'eager' : 'lazy'}" decoding="async" class="jab-blog-card__img">
             <div class="jab-blog-card__media-overlay">
               <span class="jab-blog-card__category">${escapeHtml(p.category[lang])}</span>
               <span class="jab-blog-card__readtime">${isAr ? `${readMin} دقيقة قراءة` : `${readMin} min read`}</span>
@@ -566,6 +597,7 @@ export function renderBlogHubBody(publishedPosts, totalScheduled, lang) {
 
         <section class="jab-blog-hub">
           <div class="jab-blog-hub__container">
+            ${filtersHtml}
             <div class="jab-blog-grid jab-blog-grid--live" data-published-count="${sorted.length}" data-scheduled-total="${totalScheduled}">
               ${cardsHtml}
             </div>
@@ -700,7 +732,7 @@ export function renderHomepageJournalAndFaq(publishedPosts, lang) {
   const isAr = lang === 'ar';
   const prefix = isAr ? '/ar' : '';
   const faqs = HOMEPAGE_FAQS[lang];
-  const latest = [...publishedPosts].sort((a, b) => b.day - a.day).slice(0, 3);
+  const latest = [...publishedPosts].sort((a, b) => b.publishDate.localeCompare(a.publishDate) || a.day - b.day).slice(0, 3);
 
   const journalCards = latest
     .map((p) => {

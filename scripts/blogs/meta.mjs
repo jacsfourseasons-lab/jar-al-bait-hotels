@@ -50,7 +50,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 2,
     batch: 1,
-    publishDate: '2026-12-08',
+    publishDate: '2026-12-06',
     slug: 'best-hotels-al-aziziyah-makkah-near-haram-mina',
     coverImage: '/assets/jar-al-bait-hero-poster-v2.jpg',
     category: { en: 'Makkah District Guide', ar: 'دليل أحياء مكة' },
@@ -77,7 +77,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 3,
     batch: 1,
-    publishDate: '2026-12-09',
+    publishDate: '2026-12-05',
     slug: 'family-suites-spacious-rooms-al-aziziyah-makkah',
     coverImage: '/assets/jab-journey-2016.webp',
     category: { en: 'Rooms & Family Stays', ar: 'الغرف وإقامة العائلات' },
@@ -104,7 +104,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 4,
     batch: 1,
-    publishDate: '2026-12-10',
+    publishDate: '2026-12-04',
     slug: 'umrah-accommodation-guide-al-aziziyah-makkah',
     coverImage: '/assets/jab-services-card-07.webp',
     category: { en: 'Umrah & Pilgrim Stays', ar: 'ضيافة العمرة والمعتمرين' },
@@ -131,7 +131,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 5,
     batch: 1,
-    publishDate: '2026-12-11',
+    publishDate: '2026-12-03',
     slug: 'hajj-hotels-al-aziziyah-near-mina-jamarat',
     coverImage: '/assets/jab-track-al-kiswah-towers.webp',
     category: { en: 'Hajj & Holy Sites', ar: 'ضيافة الحج والمشاعر' },
@@ -158,7 +158,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 6,
     batch: 2,
-    publishDate: '2026-12-12',
+    publishDate: '2026-12-02',
     slug: 'direct-hotel-booking-makkah-vs-ota-platforms',
     coverImage: '/assets/jab-services-card-03.webp',
     category: { en: 'Direct Booking Guide', ar: 'دليل الحجز المباشر' },
@@ -185,7 +185,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 7,
     batch: 2,
-    publishDate: '2026-12-13',
+    publishDate: '2026-12-01',
     slug: 'al-aziziyah-to-masjid-al-haram-transport-airport-guide',
     coverImage: '/assets/jab-services-card-08.webp',
     category: { en: 'Transport & Logistics', ar: 'النقل والخدمات اللوجستية' },
@@ -212,7 +212,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 8,
     batch: 2,
-    publishDate: '2026-12-14',
+    publishDate: '2026-11-30',
     slug: 'umrah-hajj-group-catering-hotel-dining-makkah',
     coverImage: '/assets/jab-services-card-09.webp',
     category: { en: 'Catering & Dining', ar: 'الإعاشة والتموين الفندقي' },
@@ -239,7 +239,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 9,
     batch: 2,
-    publishDate: '2026-12-15',
+    publishDate: '2026-11-29',
     slug: 'dedicated-ladies-services-family-privacy-makkah-hotels',
     coverImage: '/assets/jab-services-card-11.webp',
     category: { en: 'Family & Ladies Hospitality', ar: 'ضيافة العائلات والسيدات' },
@@ -266,7 +266,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 10,
     batch: 2,
-    publishDate: '2026-12-16',
+    publishDate: '2026-11-28',
     slug: 'corporate-travel-agency-group-room-blocks-makkah',
     coverImage: '/assets/jab-services-card-06.webp',
     category: { en: 'Group & B2B Stays', ar: 'إقامة المجموعات والشركات' },
@@ -293,7 +293,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 11,
     batch: 3,
-    publishDate: '2026-12-17',
+    publishDate: '2026-11-27',
     slug: 'oz-park-hotel-al-qunfudhah-red-sea-waterfront-guide',
     coverImage: '/assets/jab-hotel-oz-park.webp',
     category: { en: 'Al Qunfudhah & Red Sea', ar: 'القنفذة والبحر الأحمر' },
@@ -320,7 +320,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 12,
     batch: 3,
-    publishDate: '2026-12-18',
+    publishDate: '2026-11-26',
     slug: 'al-jawhara-hotel-al-qunfudhah-family-travel-guide',
     coverImage: '/assets/jab-hotel-al-jawhara.webp',
     category: { en: 'Al Qunfudhah & Red Sea', ar: 'القنفذة والبحر الأحمر' },
@@ -347,7 +347,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 13,
     batch: 3,
-    publishDate: '2026-12-19',
+    publishDate: '2026-11-25',
     slug: 'saudi-hospitality-dining-diwan-mada-culinary-standards',
     coverImage: '/assets/jab-company-diwan-mada.webp',
     category: { en: 'Dining & Food Ecosystem', ar: 'المطاعم ومنظومة الغذاء' },
@@ -374,7 +374,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 14,
     batch: 3,
-    publishDate: '2026-12-20',
+    publishDate: '2026-11-24',
     slug: 'makkah-to-al-qunfudhah-red-sea-combined-itinerary',
     coverImage: '/assets/jab-journey-2026.webp',
     category: { en: 'Saudi Travel Itineraries', ar: 'برامج السفر في المملكة' },
@@ -401,7 +401,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 15,
     batch: 3,
-    publishDate: '2026-12-21',
+    publishDate: '2026-11-23',
     slug: 'ramadan-last-ten-nights-hotel-planning-al-aziziyah',
     coverImage: '/assets/jab-services-hero.webp',
     category: { en: 'Seasonal Peak Planning', ar: 'تخطيط المواسم الذروة' },
@@ -428,7 +428,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 16,
     batch: 4,
-    publishDate: '2026-12-22',
+    publishDate: '2026-11-22',
     slug: 'iso-9001-2015-hotel-management-standards-saudi-arabia',
     coverImage: '/assets/jab-about-vision.webp',
     category: { en: 'Quality & Operations', ar: 'الجودة والتشغيل الفندقي' },
@@ -455,7 +455,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 17,
     batch: 4,
-    publishDate: '2026-12-23',
+    publishDate: '2026-11-21',
     slug: 'five-flexible-hotel-operating-leasing-models-saudi-arabia',
     coverImage: '/assets/jab-invest-tab-01.webp',
     category: { en: 'Hotel Investment & Models', ar: 'الاستثمار ونماذج التشغيل' },
@@ -482,7 +482,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 18,
     batch: 4,
-    publishDate: '2026-12-24',
+    publishDate: '2026-11-20',
     slug: 'scaling-high-capacity-hotel-operations-makkah-14480-rooms',
     coverImage: '/assets/jab-track-meridien-towers.webp',
     category: { en: 'Large-Scale Operations', ar: 'تشغيل المنشآت الكبرى' },
@@ -509,7 +509,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 19,
     batch: 4,
-    publishDate: '2026-12-25',
+    publishDate: '2026-11-19',
     slug: 'central-reservations-smart-hotel-booking-technology-ksa',
     coverImage: '/assets/jab-company-oz-solutions.webp',
     category: { en: 'Hospitality Technology', ar: 'تقنيات الضيافة والحجوزات' },
@@ -536,7 +536,7 @@ export const BLOG_SCHEDULE_META = [
   {
     day: 20,
     batch: 4,
-    publishDate: '2026-12-26',
+    publishDate: '2026-11-18',
     slug: 'hospitality-investment-vision-2030-makkah-red-sea',
     coverImage: '/assets/jab-invest-hero.webp',
     category: { en: 'Investment & Vision 2030', ar: 'الاستثمار ورؤية 2030' },
