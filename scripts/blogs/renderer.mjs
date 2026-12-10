@@ -3,7 +3,8 @@ import {
   SITE_ORIGIN,
   OFFICIAL_EMAIL,
   OFFICIAL_PHONE,
-  OFFICIAL_PHONE_TEL
+  OFFICIAL_PHONE_TEL,
+  OFFICIAL_SOCIAL_SAME_AS
 } from './meta.mjs';
 
 export function countWords(str) {
@@ -638,7 +639,8 @@ export function buildBlogHubJsonLd(publishedPosts, lang) {
     publisher: {
       '@type': 'Organization',
       name: isAr ? 'مجموعة فنادق جار البيت' : 'Jar Al Bait Hotel Group',
-      url: SITE_ORIGIN
+      url: SITE_ORIGIN,
+      sameAs: OFFICIAL_SOCIAL_SAME_AS
     },
     blogPost: publishedPosts.map((p) => ({
       '@type': 'BlogPosting',
@@ -765,6 +767,7 @@ export function buildCorePageJsonLd(enRoute, cleanEnRoute, arRoute, pageTitle, p
     alternateName: isAr ? 'مجموعة فنادق جار البيت' : 'Jar Al Bait Hotel Group',
     url: SITE_ORIGIN,
     logo: `${SITE_ORIGIN}/assets/jab-logo-full.png`,
+    sameAs: OFFICIAL_SOCIAL_SAME_AS,
     email: OFFICIAL_EMAIL,
     telephone: OFFICIAL_PHONE,
     foundingDate: '2010',

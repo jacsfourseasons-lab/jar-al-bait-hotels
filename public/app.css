@@ -10,6 +10,8 @@ html{scroll-behavior:smooth}body{margin:0}button,a,input,select,textarea{-webkit
 .external-story{padding:220px max(20px,calc((100vw - 1200px)/2)) 100px;min-height:70vh;background:#04253c;color:white}.external-story h1{font:48px/52px 'Questa Grande',serif;margin-bottom:24px}.external-story p{margin-bottom:32px}
 .local-dialog video{width:100%;max-height:75vh}.rsg-video video[poster]{object-fit:cover}
 @media(max-width:1023px){.rsg-tiles-section__items.swiper-initialized .rsg-tiles-section__items-wrapper{display:flex;gap:0}.rsg-tiles-section__items.swiper-initialized .rsg-tiles-section__items-item{flex-shrink:0}}
+.footer__top-section__links .cmp-container,rsg-carousel[data-layout=socialMedia] .rsg-carousel__social-media-icons{flex-wrap:wrap!important}
+@media(max-width:767px){.footer__top-section__links .cmp-container,rsg-carousel[data-layout=socialMedia] .rsg-carousel__social-media-icons{gap:10px!important}}
 /* Jar Al Bait footer brand logo */
 .footer__top-section__logo .footer-brand__link{display:inline-flex;align-items:center;text-decoration:none}
 .footer__top-section__logo .footer-brand__logo{width:156px!important;height:auto!important;object-fit:contain!important;display:block}
@@ -63,15 +65,16 @@ html{scroll-behavior:smooth}body{margin:0}button,a,input,select,textarea{-webkit
 .header__mainNav{box-sizing:border-box!important;width:100%!important}
 .header.mod--menu .header__mainNav-mega-menu,.header__mainNav-menu__modal{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 .header.mod--menu .header__mainNav-menu__modal{top:0!important;left:0!important;right:0!important;bottom:0!important;height:100dvh!important;z-index:30!important;pointer-events:none!important}
-.header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social,.header.mod--menu .header__mainNav-menu__modal .header__topBar-language{pointer-events:auto!important;z-index:35!important;bottom:36px!important;padding:0!important}
-.header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social{left:20px!important;right:auto!important}
+.header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social,.header.mod--menu .header__mainNav-menu__modal .header__topBar-language{pointer-events:auto!important;z-index:35!important;bottom:32px!important;padding:0!important}
+.header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social{left:20px!important;right:20px!important;bottom:88px!important}
+.header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social .cmp-container{flex-wrap:wrap!important;gap:10px!important}
 .header.mod--menu .header__mainNav-menu__modal .header__topBar-language{right:20px!important;left:auto!important}
-html[dir=rtl] .header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social{right:20px!important;left:auto!important}
+html[dir=rtl] .header.mod--menu .header__mainNav-menu__modal .header__mainNav-menu__social{right:20px!important;left:20px!important}
 html[dir=rtl] .header.mod--menu .header__mainNav-menu__modal .header__topBar-language{left:20px!important;right:auto!important}
 .header.mod--menu .header__topBar-language .cmp-languagenavigation__group.mod--open{display:block!important;position:fixed!important;bottom:0!important;left:0!important;right:0!important;top:auto!important;width:100%!important;max-width:100%!important;z-index:100!important;pointer-events:auto!important;box-sizing:border-box!important}
 html[dir=rtl] .header.mod--menu .header__topBar-language .cmp-languagenavigation__group:before{right:20px!important;left:auto!important}
 .header.mod--menu:has(.mega-menu__sub-list.mod--open) .header__mainNav-menu__social,.header.mod--menu:has(.mega-menu__sub-list.mod--open) .header__topBar-language{display:flex!important}
-.header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .mega-menu__list{height:auto!important;max-height:calc(100dvh - 190px)!important;overflow-y:auto!important}
+.header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .mega-menu__list{height:auto!important;max-height:calc(100dvh - 235px)!important;overflow-y:auto!important}
 .header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .mega-menu__list:has(.mega-menu__sub-list.mod--open)>.mega-menu__list-item>.mega-menu__list-item__title,.header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .mega-menu__list-item__title{display:flex!important;align-items:center!important;justify-content:space-between!important;position:relative!important;width:100%!important;box-sizing:border-box!important}
 .header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .mega-menu__list-item__title:after,.header:dir(rtl).mod--menu .header__wrapper .header__mainNav-mega-menu .mega-menu__list-item__title:after{position:static!important;transform:rotate(0deg)!important;transition:transform .25s ease!important;flex-shrink:0}
 .header.mod--menu .header__mainNav-mega-menu .mega-menu__wrapper .mega-menu__list-item__title.mod--active-button:after,.header:dir(rtl).mod--menu .header__wrapper .header__mainNav-mega-menu .mega-menu__list-item__title.mod--active-button:after{transform:rotate(180deg)!important}

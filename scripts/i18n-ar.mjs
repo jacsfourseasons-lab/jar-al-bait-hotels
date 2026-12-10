@@ -85,6 +85,10 @@ export const AR_MAP = {
   "X": "إكس",
   "Facebook Logo": "فيسبوك",
   "Facebook": "فيسبوك",
+  "TikTok Logo": "تيك توك",
+  "TikTok": "تيك توك",
+  "Snapchat Logo": "سناب شات",
+  "Snapchat": "سناب شات",
   "in.svg": "لينكدإن",
   "instagram.svg": "إنستغرام",
 

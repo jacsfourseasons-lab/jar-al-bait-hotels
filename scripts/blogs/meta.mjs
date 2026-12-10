@@ -5,6 +5,15 @@ export const SITE_ORIGIN = 'https://jaralbait.com';
 export const OFFICIAL_EMAIL = 'info@jaralbait.com';
 export const OFFICIAL_PHONE = '+966 50 807 0616';
 export const OFFICIAL_PHONE_TEL = 'tel:+966508070616';
+export const OFFICIAL_SOCIAL_SAME_AS = [
+  'https://www.linkedin.com/company/%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D8%A8%D9%8A%D8%AA-%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D9%88%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D8%A7%D9%84%D9%81%D9%80%D9%86%D8%A7%D8%AF%D9%82',
+  'https://www.youtube.com/@Jar-Albait/shorts',
+  'https://www.instagram.com/jartourism/',
+  'https://x.com/jaralbait_',
+  'https://www.facebook.com/jaralbait.hotel/',
+  'https://www.tiktok.com/@jartourism',
+  'https://www.snapchat.com/add/jartourism?share_id=VV8hhwlhGhE&locale=ar-SA'
+];
 
 export function getRiyadhTodayIso() {
   if (process.env.BLOG_PUBLISH_DATE && /^\d{4}-\d{2}-\d{2}$/.test(process.env.BLOG_PUBLISH_DATE)) {
