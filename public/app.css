@@ -11,7 +11,9 @@ html{scroll-behavior:smooth}body{margin:0}button,a,input,select,textarea{-webkit
 .local-dialog video{width:100%;max-height:75vh}.rsg-video video[poster]{object-fit:cover}
 @media(max-width:1023px){.rsg-tiles-section__items.swiper-initialized .rsg-tiles-section__items-wrapper{display:flex;gap:0}.rsg-tiles-section__items.swiper-initialized .rsg-tiles-section__items-item{flex-shrink:0}}
 .footer__top-section__links .cmp-container,rsg-carousel[data-layout=socialMedia] .rsg-carousel__social-media-icons{flex-wrap:wrap!important}
-@media(max-width:767px){.footer__top-section__links .cmp-container,rsg-carousel[data-layout=socialMedia] .rsg-carousel__social-media-icons{gap:10px!important}}
+rsg-carousel[data-layout=socialMedia] .rsg-carousel__social-media-icons{gap:8px!important}
+rsg-carousel[data-layout=socialMedia] .rsg-carousel__social-media-icons .rsg-carousel__social-media-icon__wrapper{width:42px!important;height:42px!important;flex-shrink:0!important}
+@media(max-width:767px){.footer__top-section__links .cmp-container{gap:10px!important}}
 /* Jar Al Bait footer brand logo */
 .footer__top-section__logo .footer-brand__link{display:inline-flex;align-items:center;text-decoration:none}
 .footer__top-section__logo .footer-brand__logo{width:156px!important;height:auto!important;object-fit:contain!important;display:block}
