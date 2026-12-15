@@ -36,6 +36,21 @@ const INDEXABLE_EN_ROUTES = new Set([
   '/en/contact-us/'
 ]);
 
+// Allowlist of active Jar Al Bait pages (every other legacy template route from routes.json cleanly redirects)
+const ACTIVE_JAR_AL_BAIT_ROUTES = new Set([
+  '/en/',
+  '/en/about-us/',
+  '/en/services/',
+  '/en/subsidiaries/',
+  '/en/portfolio/',
+  '/en/investment/',
+  '/en/contact-us/',
+  '/en/search/',
+  '/en/privacy-policy/',
+  '/en/terms-and-conditions/',
+  '/en/privacy-center/'
+]);
+
 // Consolidate legacy /media-center/ blog routes cleanly into the single /blog/ hub & upgraded articles
 const LEGACY_MEDIA_CENTER_REDIRECTS = {
   '/en/media-center/': '/blog/',
@@ -46,6 +61,17 @@ const LEGACY_MEDIA_CENTER_REDIRECTS = {
   '/en/media-center/hospitality-investment-strategic-hotel-partnerships-saudi-arabia/': '/blog/five-flexible-hotel-operating-leasing-models-saudi-arabia/',
   '/en/media-center/smart-hospitality-technology-central-reservations-saudi-hotels/': '/blog/central-reservations-smart-hotel-booking-technology-ksa/'
 };
+
+function resolveLegacyRedirect(enRoute) {
+  if (LEGACY_MEDIA_CENTER_REDIRECTS[enRoute]) return LEGACY_MEDIA_CENTER_REDIRECTS[enRoute];
+  if (enRoute === '/en/leadership/' || enRoute === '/en/our-people/') return '/about-us/#about-leadership';
+  if (enRoute.startsWith('/en/portfolio/')) return '/portfolio/';
+  if (enRoute.startsWith('/en/media-center/') || enRoute.startsWith('/en/-/media-center/') || enRoute.startsWith('/en/w/')) return '/blog/';
+  if (enRoute.startsWith('/en/awards/')) return '/about-us/#awards-recognition';
+  if (enRoute.startsWith('/en/partnerships/') || enRoute.startsWith('/en/vendor-registration/')) return '/investment/';
+  if (enRoute.startsWith('/en/governance/') || enRoute.startsWith('/en/careers/')) return '/about-us/';
+  return '/';
+}
 
 const CORE_ROUTE_IMAGES = {
   '/': ['/assets/jar-al-bait-hero-poster-v2.jpg', '/assets/jab-hotel-jar-al-bait.webp', '/assets/jab-hotel-oz-park.webp', '/assets/jab-hotel-al-jawhara.webp'],
@@ -278,12 +304,14 @@ for (const r of routes.filter((r) => !r.redirectTo)) {
   const cleanEnRoute = toCleanEnRoute(enRoute);
   const arRoute = toArRoute(enRoute);
 
-  // Redirect legacy /media-center/ hub and 6 old articles directly to the unified /blog/ hub & matching guides
-  if (LEGACY_MEDIA_CENTER_REDIRECTS[enRoute]) {
-    const targetEn = LEGACY_MEDIA_CENTER_REDIRECTS[enRoute];
-    const targetAr = '/ar' + targetEn;
-    const redirEn = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE_ORIGIN}${targetEn}"><meta http-equiv="refresh" content="0;url=${targetEn}"><title>${escape(r.title)}</title><script>location.replace(${JSON.stringify(targetEn)}+location.search+location.hash);</script></head><body><a href="${targetEn}">Continue to Jar Al Bait Blog</a></body></html>`;
-    const redirAr = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE_ORIGIN}${targetAr}"><meta http-equiv="refresh" content="0;url=${targetAr}"><title>مدونة مجموعة فنادق جار البيت</title><script>location.replace(${JSON.stringify(targetAr)}+location.search+location.hash);</script></head><body><a href="${targetAr}">الانتقال إلى المدونة</a></body></html>`;
+  // Redirect all legacy template & /media-center/ routes cleanly to Jar Al Bait pages (zero legacy RSG pages in dist/)
+  if (!ACTIVE_JAR_AL_BAIT_ROUTES.has(enRoute)) {
+    const targetEn = resolveLegacyRedirect(enRoute);
+    const targetAr = targetEn === '/' ? '/ar/' : '/ar' + targetEn;
+    const canonEn = `${SITE_ORIGIN}${targetEn.split('#')[0]}`;
+    const canonAr = `${SITE_ORIGIN}${targetAr.split('#')[0]}`;
+    const redirEn = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonEn}"><meta http-equiv="refresh" content="0;url=${targetEn}"><title>Jar Al Bait Hotel Group</title><script>location.replace(${JSON.stringify(targetEn)});</script></head><body><a href="${targetEn}">Continue to Jar Al Bait Hotel Group</a></body></html>`;
+    const redirAr = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonAr}"><meta http-equiv="refresh" content="0;url=${targetAr}"><title>مجموعة فنادق جار البيت</title><script>location.replace(${JSON.stringify(targetAr)});</script></head><body><a href="${targetAr}">الانتقال إلى مجموعة فنادق جار البيت</a></body></html>`;
 
     for (const outP of [path.join('dist', cleanEnRoute, 'index.html'), path.join('dist', enRoute, 'index.html')]) {
       await fs.mkdir(path.dirname(outP), { recursive: true });
@@ -408,8 +436,11 @@ for (const r of routes.filter((r) => !r.redirectTo)) {
 
 for (const r of routes.filter((r) => r.redirectTo)) {
   const cleanSrc = toCleanEnRoute(r.localRoute);
-  const cleanTarget = toCleanEnRoute(r.redirectTo);
-  const redirectHtmlEn = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE_ORIGIN}${cleanTarget}"><meta http-equiv="refresh" content="0;url=${cleanTarget}"><title>Continue to Jar Al Bait Hotel Group</title><script>location.replace(${JSON.stringify(cleanTarget)}+location.search+location.hash);</script></head><body><a href="${cleanTarget}">Continue</a></body></html>`;
+  const cleanTarget = ACTIVE_JAR_AL_BAIT_ROUTES.has(r.redirectTo)
+    ? toCleanEnRoute(r.redirectTo)
+    : resolveLegacyRedirect(r.redirectTo);
+  const canonEn = `${SITE_ORIGIN}${cleanTarget.split('#')[0]}`;
+  const redirectHtmlEn = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonEn}"><meta http-equiv="refresh" content="0;url=${cleanTarget}"><title>Continue to Jar Al Bait Hotel Group</title><script>location.replace(${JSON.stringify(cleanTarget)});</script></head><body><a href="${cleanTarget}">Continue</a></body></html>`;
 
   const outCleanEn = path.join('dist', cleanSrc, 'index.html');
   await fs.mkdir(path.dirname(outCleanEn), { recursive: true });
@@ -420,12 +451,13 @@ for (const r of routes.filter((r) => r.redirectTo)) {
   await fs.writeFile(outLegacyEn, redirectHtmlEn);
 
   const arRoute = toArRoute(r.localRoute);
-  const arTarget = toArRoute(r.redirectTo);
+  const arTarget = cleanTarget === '/' ? '/ar/' : '/ar' + cleanTarget;
+  const canonAr = `${SITE_ORIGIN}${arTarget.split('#')[0]}`;
   const outAr = path.join('dist', arRoute, 'index.html');
   await fs.mkdir(path.dirname(outAr), { recursive: true });
   await fs.writeFile(
     outAr,
-    `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE_ORIGIN}${arTarget}"><meta http-equiv="refresh" content="0;url=${arTarget}"><title>المتابعة إلى مجموعة فنادق جار البيت</title><script>location.replace(${JSON.stringify(arTarget)}+location.search+location.hash);</script></head><body><a href="${arTarget}">متابعة</a></body></html>`
+    `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonAr}"><meta http-equiv="refresh" content="0;url=${arTarget}"><title>المتابعة إلى مجموعة فنادق جار البيت</title><script>location.replace(${JSON.stringify(arTarget)});</script></head><body><a href="${arTarget}">متابعة</a></body></html>`
   );
 }
 
