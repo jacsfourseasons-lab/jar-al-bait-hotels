@@ -3,6 +3,7 @@ import path from 'node:path';
 import { load } from 'cheerio';
 import { localizeDomToArabic, translateText, toArRoute } from './i18n-ar.mjs';
 import { CORE_META } from './update-meta-seo.mjs';
+import { injectHotelLicences } from './hotel-licences.mjs';
 import {
   SITE_ORIGIN,
   BLOG_SCHEDULE_META,
@@ -224,9 +225,9 @@ function buildLocalizedHeaderAndFooter(cleanEnRoute, arRoute, headerClass = 'hea
 
   return {
     headerEn: $hEn.html(),
-    footerEn: $fEn.html(),
+    footerEn: injectHotelLicences($fEn.html(), 'en'),
     headerAr: $hAr.html(),
-    footerAr: $fAr.html()
+    footerAr: injectHotelLicences($fAr.html(), 'ar')
   };
 }
 
@@ -320,6 +321,7 @@ for (const r of routes.filter((r) => !r.redirectTo)) {
   if (enRoute === '/en/' && publishedBlogs.length > 0) {
     bodyEn = bodyEn.replace('<!--JAB_HOME_JOURNAL_AND_FAQ-->', renderHomepageJournalAndFaq(publishedBlogs, 'en'));
   }
+  bodyEn = injectHotelLicences(bodyEn, 'en');
 
   const contentEn = load(bodyEn);
   contentEn('.rsg-newsletter,.footer,.header').remove();
@@ -377,6 +379,7 @@ for (const r of routes.filter((r) => !r.redirectTo)) {
   if (enRoute === '/en/' && publishedBlogs.length > 0) {
     bodyAr = bodyAr.replace('<!--JAB_HOME_JOURNAL_AND_FAQ-->', renderHomepageJournalAndFaq(publishedBlogs, 'ar'));
   }
+  bodyAr = injectHotelLicences(bodyAr, 'ar');
 
   const { titleAr, descAr } = getArabicMeta(r);
   const contentAr = load(bodyAr);

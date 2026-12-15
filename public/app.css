@@ -464,6 +464,168 @@ html[dir=rtl] .jab-blog-sidebar-nav__list a:hover{transform:translateX(-4px)}
 .jab-faq-item__a{padding:0 18px 16px}
 }
 
+/* Ministry of Tourism Hotel Licence Blocks (Homepage, Portfolio, Shared Footer) */
+.jab-licence-block {
+  background: rgba(4, 24, 38, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 200, 178, 0.36);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 12px 0 14px;
+  box-sizing: border-box;
+  width: 100%;
+  text-align: start;
+}
+.jab-licence-block__list,
+.jab-footer-licences__list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.jab-licence-block__row,
+.jab-footer-licences__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 4px;
+}
+.jab-licence-block__row:last-child,
+.jab-footer-licences__row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.jab-licence-block__label,
+.jab-footer-licences__label {
+  margin: 0;
+  color: #d4c8b2;
+  font-weight: 400;
+  flex: 0 1 auto;
+}
+.jab-licence-block__value,
+.jab-footer-licences__value {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 500;
+  text-align: end;
+  flex: 1 1 auto;
+}
+.jab-licence-num {
+  display: inline-block;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+.rsg-tiles-section--sectors .rsg-card__wrapper.mod--tiles-card .rsg-card__content .rsg-card__description {
+  max-height: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  margin: 10px 0 4px !important;
+}
+.rsg-tiles-section--sectors .rsg-card__wrapper.mod--tiles-card .rsg-card__content .rsg-card__button:has(.cmp-button) {
+  max-height: 80px !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  margin-top: 4px !important;
+}
+.rsg-tiles-section--sectors .rsg-card__wrapper.mod--tiles-card {
+  height: auto !important;
+  min-height: 540px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+}
+.rsg-tiles-section--sectors .rsg-card__wrapper.mod--tiles-card .rsg-card__content {
+  position: relative !important;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+}
+.map-box__carousel-item__content {
+  height: auto !important;
+}
+.map-box__carousel-item__content-wrapper {
+  position: relative;
+  z-index: 2;
+}
+.map-box__carousel-item__description {
+  margin-bottom: 8px !important;
+}
+@media (max-width: 1023px) {
+  .rsg-map .map-box__carousel-item__logo {
+    margin-bottom: 44px !important;
+  }
+  .rsg-tiles-section--sectors .rsg-card__wrapper.mod--tiles-card {
+    min-height: 500px !important;
+  }
+}
+.jab-footer-licences {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  margin-top: 16px;
+  padding: 24px 0 8px;
+  text-align: start;
+}
+@media (max-width: 1023px) {
+  .jab-footer-licences {
+    border-top: 0;
+    margin-top: 8px;
+    padding-top: 18px;
+  }
+}
+.jab-footer-licences__heading {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-family: "Questa Grande", Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.jab-footer-licences__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.jab-footer-licences__item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 200, 178, 0.24);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+.jab-footer-licences__hotel {
+  margin: 0 0 10px;
+  color: #d4c8b2;
+  font-family: "Questa Grande", Georgia, serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.jab-footer-licences__row {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+@media (max-width: 639px) {
+  .jab-licence-block {
+    padding: 9px 10px;
+  }
+  .jab-licence-block__row {
+    font-size: 12px;
+  }
+  .jab-footer-licences__grid {
+    grid-template-columns: 1fr;
+  }
+  .jab-footer-licences__row {
+    font-size: 13px;
+  }
+}
+
 /* ==========================================================================
    ARABIC-ONLY CUSTOM TYPOGRAPHY (html[dir="rtl"])
    - Titles: 29LT Bukra Regular (tuned SemiBold via 0.03em stroke)
@@ -579,7 +741,11 @@ html[dir="rtl"] .jab-home-journal__intro,
 html[dir="rtl"] .jab-home-journal__cat,
 html[dir="rtl"] .jab-home-journal__meta,
 html[dir="rtl"] .jab-home-journal__excerpt,
-html[dir="rtl"] .jab-home-journal__link {
+html[dir="rtl"] .jab-home-journal__link,
+html[dir="rtl"] .jab-licence-block__label,
+html[dir="rtl"] .jab-licence-block__value,
+html[dir="rtl"] .jab-footer-licences__label,
+html[dir="rtl"] .jab-footer-licences__value {
   font-family: "CustomArabicBody", "Noto Sans Arabic", serif !important;
   font-synthesis: none;
   -webkit-text-stroke: 0.14px currentColor;
@@ -671,7 +837,9 @@ html[dir="rtl"] .external-story h1,
 html[dir="rtl"] .rsg-search-result__title,
 html[dir="rtl"] .footer .cmp-accordion__header,
 html[dir="rtl"] .footer .cmp-accordion__button,
-html[dir="rtl"] .footer .cmp-accordion__title {
+html[dir="rtl"] .footer .cmp-accordion__title,
+html[dir="rtl"] .jab-footer-licences__heading,
+html[dir="rtl"] .jab-footer-licences__hotel {
   font-family: "CustomArabicTitle", "Noto Sans Arabic", sans-serif !important;
   font-synthesis: none;
   -webkit-text-stroke: 0.03em currentColor;
